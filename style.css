@@ -1,0 +1,193 @@
+/* ========== 1. DESIGN TOKENS ========== */
+:root {
+  --turmeric: #f4b41a;
+  --indigo:   #1c2260;
+  --chilli:   #c8102e;
+  --leaf:     #2f6f55;
+  --white:    #fffdf7;
+
+  --font-display: "Rozha One", Georgia, serif;
+  --font-body: "Hind", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius: 999px;
+  --max: 1100px;
+}
+
+/* ========== 2. RESET AND BASE ========== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--indigo);
+  background: var(--white);
+}
+
+a { color: inherit; }
+ul { list-style: none; }
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.1; }
+h1 { font-size: clamp(2.6rem, 7vw, 5rem); }
+h2 { font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: 0.5rem; }
+h3 { font-size: 1.4rem; margin-bottom: 1rem; }
+
+:focus-visible { outline: 3px solid var(--chilli); outline-offset: 3px; }
+
+/* ========== 3. BUTTONS ========== */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.8rem;
+  background: var(--chilli);
+  color: var(--white);
+  font: 600 1rem var(--font-body);
+  text-decoration: none;
+  border: 2px solid var(--chilli);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.btn:hover { background: var(--indigo); border-color: var(--indigo); }
+.btn-ghost { background: transparent; color: var(--indigo); border-color: var(--indigo); }
+.btn-ghost:hover { background: var(--indigo); color: var(--turmeric); }
+.btn-small { padding: 0.4rem 1.1rem; font-size: 0.95rem; }
+
+/* ========== 4. HEADER ========== */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.9rem 5vw;
+  background: var(--turmeric);
+}
+.logo { font-family: var(--font-display); font-size: 1.8rem; text-decoration: none; }
+.site-header nav { display: flex; align-items: center; gap: 1.5rem; }
+.site-header nav a { text-decoration: none; font-weight: 500; }
+.site-header nav a:not(.btn):hover { text-decoration: underline; }
+
+/* ========== 5. HERO ========== */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding: 4rem 5vw 5rem;
+  background: var(--turmeric);
+  overflow: hidden;
+}
+.hero-text p { max-width: 34rem; margin-top: 1.4rem; font-size: 1.2rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+.hero-text .hero-note { font-size: 0.95rem; margin-top: 1.5rem; font-weight: 500; }
+
+/* ----- Thali (pure CSS illustration) ----- */
+.thali {
+  position: relative;
+  width: min(90%, 460px);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, #e9ecf5 0 55%, #b9bfd8 56% 58%, #e9ecf5 59% 92%, #9aa1c4 93% 100%);
+  box-shadow: 0 24px 0 -6px rgba(28, 34, 96, 0.25);
+  animation: thali-in 0.9s ease-out both;
+}
+.bowl {
+  position: absolute;
+  width: 24%; aspect-ratio: 1;
+  border-radius: 50%;
+  border: 4px solid #b9bfd8;
+  box-shadow: inset 0 0 0 5px rgba(255, 255, 255, 0.35);
+}
+/* each bowl = one dish colour */
+.b1 { top: 9%;  left: 38%; background: #c8102e; }   /* tomato curry */
+.b2 { top: 27%; left: 66%; background: #2f6f55; }   /* palak */
+.b3 { top: 58%; left: 66%; background: #e8a41c; }   /* dal */
+.b4 { top: 67%; left: 38%; background: #fffdf7; }   /* raita */
+.b5 { top: 58%; left: 10%; background: #7a3b12; }   /* rajma */
+.b6 { top: 27%; left: 10%; background: #d9531e; }   /* paneer */
+.roti {
+  position: absolute; top: 38%; left: 38%;
+  width: 24%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f6d58a, #d9a441);
+}
+@keyframes thali-in {
+  from { transform: rotate(-25deg) scale(0.85); opacity: 0; }
+  to   { transform: rotate(0) scale(1); opacity: 1; }
+}
+
+/* ========== 6. SECTIONS ========== */
+.section { padding: 5rem 5vw; max-width: var(--max); margin-inline: auto; }
+.section-intro { max-width: 36rem; margin-bottom: 2.5rem; }
+
+/* ----- Menu ----- */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 3rem;
+}
+.menu-col h3 { color: var(--chilli); }
+.menu-col li {
+  display: flex; align-items: baseline; gap: 0.6rem;
+  padding: 0.45rem 0;
+}
+/* dotted line between dish name and price */
+.menu-col li::after {
+  content: ""; order: 1; flex: 1;
+  border-bottom: 2px dotted rgba(28, 34, 96, 0.35);
+}
+.dish { order: 0; }
+.price { order: 2; font-weight: 600; }
+.veg-note { margin-top: 1rem; font-size: 0.9rem; opacity: 0.75; }
+
+/* ----- Story (full-width indigo band) ----- */
+.story { max-width: none; background: var(--indigo); color: var(--white); }
+.story-inner { max-width: 44rem; margin-inline: auto; }
+.story h2 { color: var(--turmeric); margin-bottom: 1.2rem; }
+.story p + p { margin-top: 1rem; }
+
+/* ----- Visit ----- */
+.visit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+.visit-grid h3 { font-size: 1.2rem; color: var(--leaf); margin-bottom: 0.4rem; }
+
+/* ----- Booking ----- */
+.booking { max-width: none; background: var(--turmeric); }
+.booking-inner { max-width: 640px; margin-inline: auto; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; }
+label { display: grid; gap: 0.3rem; font-weight: 600; font-size: 0.95rem; }
+label:first-child, form .btn { grid-column: 1 / -1; }
+input, select {
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+  color: var(--indigo);
+  background: var(--white);
+  border: 2px solid var(--indigo);
+  border-radius: 10px;
+}
+form .btn { justify-self: start; background: var(--indigo); border-color: var(--indigo); color: var(--turmeric); }
+form .btn:hover { background: var(--chilli); border-color: var(--chilli); color: var(--white); }
+
+/* ========== 7. FOOTER ========== */
+.site-footer {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 2rem 5vw;
+  background: var(--indigo); color: var(--white);
+  font-size: 0.95rem;
+}
+.site-footer .logo { color: var(--turmeric); }
+
+/* ========== 8. RESPONSIVE ========== */
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; padding-top: 2.5rem; }
+  .thali { order: -1; width: min(70%, 320px); }
+  .site-header nav a:not(.btn) { display: none; }   /* keep only the Book button on phones */
+  form { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .thali { animation: none; }
+}
